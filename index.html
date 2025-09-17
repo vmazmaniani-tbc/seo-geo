@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEO and GEO in Angular</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        overflow: hidden;
+      }
+
+      .presentation-container {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .slide {
+        width: 90%;
+        max-width: 1000px;
+        height: 80%;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 60px;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        overflow-y: auto;
+      }
+
+      .slide.active {
+        display: flex;
+        animation: slideIn 0.5s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .slide h1 {
+        font-size: 3rem;
+        margin-bottom: 30px;
+        text-align: center;
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .slide h2 {
+        font-size: 2.3rem;
+        margin-bottom: 30px;
+        text-align: center;
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .slide h3 {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        color: #ffd93d;
+      }
+
+      .slide p,
+      .slide li {
+        font-size: 1.1rem;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .slide ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .slide li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 10px;
+      }
+
+      .slide li::before {
+        content: "▶";
+        position: absolute;
+        left: 0;
+        color: #4ecdc4;
+        font-weight: bold;
+      }
+
+      .code-block {
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 8px;
+        padding: 15px;
+        margin: 15px 0;
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+        border-left: 4px solid #4ecdc4;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 200px;
+        max-height: 400px;
+      }
+
+      .code-block img {
+        max-width: 100%;
+        max-height: 350px;
+        width: auto;
+        height: auto;
+        display: block;
+        object-fit: contain;
+        border-radius: 4px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .highlight {
+        background: rgba(255, 215, 61, 0.3);
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+
+      .navigation {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 15px;
+        z-index: 100;
+      }
+
+      .nav-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .nav-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .slide-counter {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-size: 1rem;
+        backdrop-filter: blur(10px);
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        align-items: start;
+      }
+
+      .angular-icon {
+        display: inline-block;
+        color: #dd0031;
+        font-weight: bold;
+        margin-right: 10px;
+      }
+
+      .seo-icon {
+        color: #4285f4;
+      }
+
+      .geo-icon {
+        color: #34a853;
+      }
+
+      .ai-icon {
+        color: #ff6b6b;
+      }
+
+      .comparison-box {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 10px 0;
+        border-left: 4px solid #4ecdc4;
+      }
+
+      .vs-divider {
+        text-align: center;
+        font-size: 1.5rem;
+        color: #ffd93d;
+        margin: 20px 0;
+        font-weight: bold;
+      }
+
+      /* Responsive adjustments for smaller screens */
+      @media (max-height: 700px) {
+        .slide {
+          padding: 40px;
+        }
+        
+        .slide h1 {
+          font-size: 2.5rem;
+          margin-bottom: 20px;
+        }
+        
+        .slide h2 {
+          font-size: 2rem;
+          margin-bottom: 20px;
+        }
+        
+        .code-block {
+          min-height: 150px;
+          max-height: 250px;
+        }
+        
+        .code-block img {
+          max-height: 220px;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .two-column {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        
+        .slide {
+          padding: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="presentation-container">
+      <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">10</span>
+      </div>
+
+      <!-- Slide 1: Title -->
+      <div class="slide active">
+        <h1><span class="angular-icon">⚡</span>SEO & GEO in Angular</h1>
+        <div style="text-align: center; margin-top: 40px">
+          <p style="font-size: 1.5rem; margin-bottom: 30px">
+            Search Engine Optimization &
+            <span class="ai-icon">Generative Engine Optimization</span>
+          </p>
+          <p style="font-size: 1.2rem; opacity: 0.8">
+            Optimizing for Traditional Search & AI-Powered Engines
+          </p>
+          <p style="font-size: 1rem; margin-top: 30px; opacity: 0.7">
+            Navigate the evolving landscape of content discovery
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 2: Traditional SEO vs GEO -->
+      <div class="slide">
+        <h2>
+          <span class="seo-icon">🔍</span> SEO vs
+          <span class="ai-icon">🤖</span> GEO
+        </h2>
+        <div class="two-column">
+          <div class="comparison-box">
+            <h3>Traditional SEO</h3>
+            <ul>
+              <li>Optimizes for search engine crawlers</li>
+              <li>Keywords, backlinks, technical factors</li>
+              <li>SERP rankings and click-through rates</li>
+              <li>Meta tags, structured data</li>
+              <li>Page speed, mobile-friendliness</li>
+            </ul>
+          </div>
+          <div class="comparison-box">
+            <h3>Generative Engine Optimization (GEO)</h3>
+            <ul>
+              <li>Optimizes for AI language models</li>
+              <li>Content quality, context, citations</li>
+              <li>Direct answers in AI responses</li>
+              <li>Structured, authoritative content</li>
+              <li>Source credibility and freshness</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Angular SEO Fundamentals -->
+      <div class="slide">
+        <h2><span class="seo-icon">🔧</span> Angular SEO Fundamentals</h2>
+        <ul>
+          <li>
+            <strong>Server-Side Rendering (SSR)</strong> with Angular Universal
+          </li>
+          <li><strong>Meta Tags Management</strong> for dynamic content</li>
+          <li><strong>Structured Data</strong> implementation</li>
+          <li><strong>URL Structure</strong> and routing optimization</li>
+          <li><strong>Performance</strong> and Core Web Vitals</li>
+        </ul>
+        <div class="code-block">
+          <img src="./presentation-images/img1.png" alt="Angular SEO Implementation Code" />
+        </div>
+      </div>
+
+      <!-- Slide 4: Angular Universal Implementation -->
+      <div class="slide">
+        <h2><span class="angular-icon">⚡</span> Angular Universal Setup</h2>
+        <div class="code-block">
+          <img src="./presentation-images/img2.png" alt="Angular Universal Setup Code" />
+        </div>
+        <ul>
+          <li>Enables server-side rendering for better SEO</li>
+          <li>Improves initial page load performance</li>
+          <li>Provides content to search engine crawlers</li>
+        </ul>
+      </div>
+
+      <!-- Slide 5: What is Generative Engine Optimization? -->
+      <div class="slide">
+        <h2>
+          <span class="ai-icon">🤖</span> What is Generative Engine
+          Optimization?
+        </h2>
+        <ul>
+          <li>
+            <strong>New paradigm</strong> for AI-powered search engines
+            (ChatGPT, Bard, Claude)
+          </li>
+          <li>
+            <strong>Content optimization</strong> for language model consumption
+          </li>
+          <li>
+            <strong>Citation-worthy content</strong> that AI systems reference
+          </li>
+          <li>
+            <strong>Authoritative sources</strong> that generative engines trust
+          </li>
+          <li>
+            <strong>Context-rich content</strong> that provides comprehensive
+            answers
+          </li>
+        </ul>
+        <div class="comparison-box">
+          <p>
+            <strong>Example:</strong> Instead of optimizing for "best Angular
+            practices," optimize for "What are the most effective Angular
+            development practices for enterprise applications in 2025, according
+            to industry experts?"
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 6: GEO Content Strategy -->
+      <div class="slide">
+        <h2><span class="geo-icon">📝</span> GEO Content Strategy</h2>
+        <div class="two-column">
+          <div>
+            <h3>Content Principles</h3>
+            <ul>
+              <li><strong>Authoritative</strong> - Expert-level content</li>
+              <li><strong>Comprehensive</strong> - Complete answers</li>
+              <li><strong>Recent</strong> - Up-to-date information</li>
+              <li><strong>Cited</strong> - Reference credible sources</li>
+              <li><strong>Structured</strong> - Clear hierarchy</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Implementation Tips</h3>
+            <ul>
+              <li>Use clear headings (H1, H2, H3)</li>
+              <li>Include data and statistics</li>
+              <li>Add author credentials</li>
+              <li>Provide examples and use cases</li>
+              <li>Link to authoritative sources</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-block">
+        <img src="./presentation-images/img3.png" alt="GEO Content Strategy Example" />
+        </div>
+      </div>
+
+      <!-- Slide 7: Structured Data for Both SEO & GEO -->
+      <div class="slide">
+        <h2><span class="seo-icon">📊</span> Structured Data Implementation</h2>
+        <div class="code-block">
+          <img src="./presentation-images/img4.png" alt="Structured Data Implementation" />
+        </div>
+        <ul>
+          <li>Helps both search engines and AI systems understand content</li>
+          <li>Improves content discoverability and citation potential</li>
+        </ul>
+      </div>
+
+      <!-- Slide 8: Angular Performance for SEO -->
+      <div class="slide">
+        <h2><span class="seo-icon">⚡</span> Performance Optimization</h2>
+        <div class="two-column">
+          <div>
+            <h3>Core Web Vitals</h3>
+            <ul>
+              <li><strong>LCP</strong> - Largest Contentful Paint</li>
+              <li><strong>FID</strong> - First Input Delay</li>
+              <li><strong>CLS</strong> - Cumulative Layout Shift</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Angular Optimizations</h3>
+            <ul>
+              <li>Lazy loading modules</li>
+              <li>OnPush change detection</li>
+              <li>Tree shaking and bundling</li>
+              <li>Image optimization</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-block">
+          <img src="./presentation-images/img5.png" alt="Angular Performance Optimization" />
+        </div>
+      </div>
+
+      <!-- Slide 9: Monitoring and Analytics -->
+      <div class="slide">
+        <h2>
+          <span class="seo-icon">📈</span> Monitoring SEO & GEO Performance
+        </h2>
+        <div class="two-column">
+          <div>
+            <h3>Traditional SEO Metrics</h3>
+            <ul>
+              <li>Google Search Console</li>
+              <li>Organic traffic and rankings</li>
+              <li>Click-through rates</li>
+              <li>Core Web Vitals scores</li>
+              <li>Crawl errors and indexing</li>
+            </ul>
+          </div>
+          <div>
+            <h3>GEO Metrics</h3>
+            <ul>
+              <li>AI engine citations</li>
+              <li>Content authority scores</li>
+              <li>Direct traffic from AI responses</li>
+              <li>Brand mention frequency</li>
+              <li>Expert content engagement</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-block">
+          <img src="./presentation-images/img6.png" alt="Monitoring and Analytics Setup" />
+        </div>
+      </div>
+
+      <!-- Slide 10: Best Practices & Future -->
+      <div class="slide">
+        <h2><span class="angular-icon">🚀</span> Best Practices & Future</h2>
+        <div class="two-column">
+          <div>
+            <h3>Angular SEO/GEO Checklist</h3>
+            <ul>
+              <li>✅ Angular Universal implemented</li>
+              <li>✅ Meta tags dynamically updated</li>
+              <li>✅ Structured data added</li>
+              <li>✅ Performance optimized</li>
+              <li>✅ Content authority established</li>
+              <li>✅ Regular monitoring setup</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Future Considerations</h3>
+            <ul>
+              <li>AI-first content strategies</li>
+              <li>Voice search optimization</li>
+              <li>Multimodal search (text + image)</li>
+              <li>Real-time content updates</li>
+              <li>Personalized AI responses</li>
+            </ul>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 30px">
+          <p style="font-size: 1.3rem; color: #ffd93d">
+            <strong
+              >Success = Traditional SEO + Generative Engine
+              Optimization</strong
+            >
+          </p>
+          <p style="font-size: 1rem; margin-top: 15px; opacity: 0.8">
+            Build for both human searchers and AI systems
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="navigation">
+      <button class="nav-btn" id="prev-btn" onclick="previousSlide()" disabled>
+        Previous
+      </button>
+      <button class="nav-btn" id="next-btn" onclick="nextSlide()">Next</button>
+    </div>
+
+    <script>
+      let currentSlide = 1;
+      const totalSlides = 10;
+
+      document.getElementById("total-slides").textContent = totalSlides;
+
+      function showSlide(n) {
+        const slides = document.querySelectorAll(".slide");
+        slides.forEach((slide) => slide.classList.remove("active"));
+        slides[n - 1].classList.add("active");
+
+        document.getElementById("current-slide").textContent = n;
+        document.getElementById("prev-btn").disabled = n === 1;
+        document.getElementById("next-btn").disabled = n === totalSlides;
+
+        if (n === totalSlides) {
+          document.getElementById("next-btn").textContent = "Restart";
+          document.getElementById("next-btn").disabled = false;
+        } else {
+          document.getElementById("next-btn").textContent = "Next";
+        }
+      }
+
+      function nextSlide() {
+        if (currentSlide < totalSlides) {
+          currentSlide++;
+          showSlide(currentSlide);
+        } else {
+          currentSlide = 1;
+          showSlide(currentSlide);
+        }
+      }
+
+      function previousSlide() {
+        if (currentSlide > 1) {
+          currentSlide--;
+          showSlide(currentSlide);
+        }
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight" || event.key === " ") {
+          nextSlide();
+        } else if (event.key === "ArrowLeft") {
+          previousSlide();
+        }
+      });
+    </script>
+  </body>
+</html>
